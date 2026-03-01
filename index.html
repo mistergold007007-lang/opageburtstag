@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alles Gute zum 85. Geburtstag, Opa! 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --iphone-width: 375px;
+    --iphone-height: 812px;
+    --bezel: 12px;
+    --radius: 50px;
+    --invest-green: #34C759;
+    --invest-dark: #0A1628;
+    --invest-blue: #007AFF;
+    --invest-gold: #FFD700;
+    --invest-gradient: linear-gradient(135deg, #0A1628 0%, #1a2d4a 50%, #0A1628 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, 'SF Pro Display', 'Inter', sans-serif;
+    overflow: hidden;
+    background: #0a0a0a;
+  }
+
+  /* Animated background */
+  .bg-animation {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(ellipse at 30% 20%, #0d1f3c 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, #1a0d2e 0%, transparent 50%),
+                #0a0a0a;
+  }
+
+  .bg-animation::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.15), transparent),
+      radial-gradient(2px 2px at 40% 70%, rgba(255,255,255,0.1), transparent),
+      radial-gradient(1px 1px at 60% 20%, rgba(255,255,255,0.12), transparent),
+      radial-gradient(1px 1px at 80% 60%, rgba(255,255,255,0.08), transparent),
+      radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.1), transparent);
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+  }
+
+  /* iPhone Frame */
+  .iphone-container {
+    position: relative;
+    z-index: 1;
+    animation: floatIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(60px) scale(0.9);
+  }
+
+  @keyframes floatIn {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .iphone-frame {
+    width: var(--iphone-width);
+    height: var(--iphone-height);
+    background: #1a1a1a;
+    border-radius: var(--radius);
+    padding: var(--bezel);
+    position: relative;
+    box-shadow:
+      0 0 0 2px #2a2a2a,
+      0 0 0 4px #1a1a1a,
+      0 30px 80px rgba(0,0,0,0.6),
+      0 0 40px rgba(52, 199, 89, 0.05),
+      inset 0 0 2px rgba(255,255,255,0.05);
+  }
+
+  /* Side buttons */
+  .iphone-frame::before {
+    content: '';
+    position: absolute;
+    right: -3px;
+    top: 160px;
+    width: 4px;
+    height: 70px;
+    background: #2a2a2a;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .iphone-frame::after {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: 140px;
+    width: 4px;
+    height: 35px;
+    background: #2a2a2a;
+    border-radius: 2px 0 0 2px;
+    box-shadow: 0 50px 0 #2a2a2a, 0 90px 0 #2a2a2a;
+  }
+
+  .iphone-screen {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    border-radius: calc(var(--radius) - var(--bezel));
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Dynamic Island */
+  .dynamic-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 126px;
+    height: 36px;
+    background: #000;
+    border-radius: 20px;
+    z-index: 100;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dynamic-island.expanded {
+    width: 220px;
+    height: 44px;
+    border-radius: 22px;
+  }
+
+  .dynamic-island-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 16px;
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .dynamic-island.expanded .dynamic-island-content {
+    opacity: 1;
+  }
+
+  .di-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--invest-green);
+    margin-right: 8px;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* Screen sections */
+  .screen-section {
+    position: absolute;
+    inset: 0;
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .screen-section.hidden-left {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .screen-section.hidden-right {
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .screen-section.hidden-up {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ===== LOCK SCREEN ===== */
+  .lockscreen {
+    background: var(--invest-gradient);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 70px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .lockscreen-time {
+    font-size: 72px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -3px;
+    line-height: 1;
+    text-shadow: 0 2px 20px rgba(52, 199, 89, 0.3);
+  }
+
+  .lockscreen-date {
+    font-size: 17px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    margin-top: 6px;
+  }
+
+  .lockscreen-badge {
+    margin-top: 40px;
+    width: 88px;
+    height: 88px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--invest-green), #2aa84a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    box-shadow: 0 8px 32px rgba(52, 199, 89, 0.4);
+    animation: badgePulse 3s ease-in-out infinite;
+  }
+
+  @keyframes badgePulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 32px rgba(52, 199, 89, 0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 12px 48px rgba(52, 199, 89, 0.6); }
+  }
+
+  .lockscreen-notification {
+    margin-top: 32px;
+    width: 90%;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    animation: slideUpNotif 0.8s 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes slideUpNotif {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .notif-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--invest-green), #28a745);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .notif-text {
+    color: white;
+    flex: 1;
+  }
+
+  .notif-app {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-bottom: 2px;
+  }
+
+  .notif-msg {
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.8;
+    line-height: 1.35;
+  }
+
+  .lockscreen-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    font-weight: 400;
+    animation: hintFade 2s ease-in-out infinite;
+  }
+
+  @keyframes hintFade {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+
+  /* ===== HOME SCREEN ===== */
+  .homescreen {
+    background: var(--invest-gradient);
+    padding: 60px 20px 20px;
+  }
+
+  .home-greeting {
+    color: white;
+    text-align: center;
+    margin-bottom: 24px;
+    animation: fadeInUp 0.6s 0.2s both;
+  }
+
+  @keyframes fadeInUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .home-greeting h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--invest-gold);
+    margin-bottom: 4px;
+  }
+
+  .home-greeting p {
+    font-size: 14px;
+    opacity: 0.6;
+  }
+
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px 12px;
+    padding: 0 4px;
+  }
+
+  .app-icon-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .app-icon-wrapper:hover { transform: scale(1.1); }
+  .app-icon-wrapper:active { transform: scale(0.95); }
+
+  .app-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  .app-icon .badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 20px;
+    height: 20px;
+    background: #FF3B30;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .app-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+    font-weight: 400;
+  }
+
+  .app-icon-wrapper {
+    animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .app-icon-wrapper:nth-child(1) { animation-delay: 0.1s; }
+  .app-icon-wrapper:nth-child(2) { animation-delay: 0.15s; }
+  .app-icon-wrapper:nth-child(3) { animation-delay: 0.2s; }
+  .app-icon-wrapper:nth-child(4) { animation-delay: 0.25s; }
+  .app-icon-wrapper:nth-child(5) { animation-delay: 0.3s; }
+  .app-icon-wrapper:nth-child(6) { animation-delay: 0.35s; }
+  .app-icon-wrapper:nth-child(7) { animation-delay: 0.4s; }
+  .app-icon-wrapper:nth-child(8) { animation-delay: 0.45s; }
+
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* Home bar indicator */
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 3px;
+  }
+
+  /* ===== INVESTLEARN APP SCREEN ===== */
+  .investlearn-app {
+    background: var(--invest-dark);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .investlearn-app::-webkit-scrollbar { display: none; }
+
+  .app-header {
+    padding: 56px 20px 16px;
+    background: linear-gradient(180deg, rgba(52, 199, 89, 0.15) 0%, transparent 100%);
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .app-logo-big {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--invest-green), #28a745);
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    box-shadow: 0 8px 24px rgba(52, 199, 89, 0.3);
+    animation: logoShine 3s ease-in-out infinite;
+  }
+
+  @keyframes logoShine {
+    0%, 100% { box-shadow: 0 8px 24px rgba(52, 199, 89, 0.3); }
+    50% { box-shadow: 0 8px 32px rgba(52, 199, 89, 0.5), 0 0 60px rgba(52, 199, 89, 0.15); }
+  }
+
+  .app-title {
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .app-subtitle {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .app-content {
+    padding: 0 16px 100px;
+    flex: 1;
+  }
+
+  /* Birthday Card inside the app */
+  .birthday-card {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(52, 199, 89, 0.1));
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin: 16px 0;
+    text-align: center;
+    animation: cardGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes cardGlow {
+    from { border-color: rgba(255, 215, 0, 0.2); box-shadow: 0 0 20px rgba(255, 215, 0, 0.05); }
+    to { border-color: rgba(255, 215, 0, 0.4); box-shadow: 0 0 40px rgba(255, 215, 0, 0.1); }
+  }
+
+  .birthday-emoji {
+    font-size: 52px;
+    margin-bottom: 12px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .birthday-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--invest-gold), #ffec80, var(--invest-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 8px;
+    text-shadow: none;
+  }
+
+  .birthday-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--invest-gold);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .birthday-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Stats section */
+  .stats-section {
+    margin: 20px 0;
+  }
+
+  .section-title {
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    padding-left: 4px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.06);
+    animation: slideInStat 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .stat-card:nth-child(2) { animation-delay: 0.1s; }
+  .stat-card:nth-child(3) { animation-delay: 0.2s; }
+  .stat-card:nth-child(4) { animation-delay: 0.3s; }
+
+  @keyframes slideInStat {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  .stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .stat-info {
+    flex: 1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 2px;
+  }
+
+  .stat-value {
+    font-size: 17px;
+    font-weight: 600;
+    color: white;
+  }
+
+  .stat-trend {
+    font-size: 13px;
+    color: var(--invest-green);
+    font-weight: 500;
+  }
+
+  /* Message section */
+  .message-section {
+    margin: 24px 0;
+  }
+
+  .message-bubble {
+    background: rgba(52, 199, 89, 0.12);
+    border: 1px solid rgba(52, 199, 89, 0.2);
+    border-radius: 18px;
+    border-bottom-left-radius: 4px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+  }
+
+  .message-bubble.right {
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 4px;
+    background: rgba(0, 122, 255, 0.12);
+    border-color: rgba(0, 122, 255, 0.2);
+  }
+
+  .message-text {
+    color: rgba(255,255,255,0.9);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .message-sender {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .message-sender.green { color: var(--invest-green); }
+  .message-sender.blue { color: var(--invest-blue); }
+
+  /* Börsi chatbot section */
+  .boersi-section {
+    margin: 20px 0;
+    background: rgba(255,255,255,0.04);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .boersi-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .boersi-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--invest-green), #007AFF);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .boersi-name {
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .boersi-status {
+    color: var(--invest-green);
+    font-size: 12px;
+  }
+
+  .boersi-msg {
+    background: rgba(52, 199, 89, 0.1);
+    border-radius: 16px;
+    border-top-left-radius: 4px;
+    padding: 14px 16px;
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .boersi-typing {
+    display: flex;
+    gap: 4px;
+    padding: 8px 0;
+  }
+
+  .boersi-typing span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--invest-green);
+    animation: typing 1.4s ease-in-out infinite;
+  }
+
+  .boersi-typing span:nth-child(2) { animation-delay: 0.2s; }
+  .boersi-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typing {
+    0%, 100% { opacity: 0.3; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-4px); }
+  }
+
+  /* Back button */
+  .back-btn {
+    position: absolute;
+    top: 56px;
+    left: 12px;
+    color: var(--invest-green);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+    background: none;
+    border: none;
+    font-family: inherit;
+  }
+
+  .back-btn:hover { opacity: 1; }
+
+  .back-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* ===== CONFETTI ===== */
+  .confetti-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+    overflow: hidden;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -20px;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(820px) rotate(720deg); opacity: 0; }
+  }
+
+  /* Gallery section */
+  .gallery-section {
+    margin: 24px 0;
+  }
+
+  .year-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 215, 0, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    border-radius: 20px;
+    padding: 8px 16px;
+    margin-bottom: 12px;
+    color: var(--invest-gold);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-left: 8px;
+    border-left: 2px solid rgba(52, 199, 89, 0.3);
+  }
+
+  .timeline-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--invest-green);
+    margin-top: 5px;
+    margin-left: -13px;
+    flex-shrink: 0;
+  }
+
+  .timeline-content {
+    flex: 1;
+  }
+
+  .timeline-title {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .timeline-desc {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  /* CTA button */
+  .cta-section {
+    text-align: center;
+    margin: 30px 0 20px;
+  }
+
+  .cta-heart {
+    font-size: 40px;
+    margin-bottom: 12px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+  }
+
+  .cta-text {
+    color: rgba(255,255,255,0.7);
+    font-size: 15px;
+    line-height: 1.6;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  .cta-signature {
+    color: var(--invest-green);
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 16px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* Mobile responsiveness */
+  @media (max-height: 850px) or (max-width: 400px) {
+    .iphone-container {
+      transform-origin: center center;
+    }
+    .iphone-frame {
+      transform: scale(0.85);
+    }
+  }
+
+  @media (max-height: 700px) {
+    .iphone-frame {
+      transform: scale(0.7);
+    }
+  }
+
+  /* Status bar */
+  .status-bar {
+    position: absolute;
+    top: 14px;
+    left: 28px;
+    right: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 90;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .status-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+  }
+
+  /* Smooth scrollbar for the investlearn section */
+  .investlearn-app {
+    scrollbar-width: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-animation"></div>
+
+<div class="iphone-container">
+  <div class="iphone-frame">
+    <div class="iphone-screen">
+
+      <!-- Dynamic Island -->
+      <div class="dynamic-island" id="dynamicIsland">
+        <div class="dynamic-island-content">
+          <div class="di-dot"></div>
+          <span>🎂 Geburtstags-Überraschung</span>
+        </div>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span id="statusTime">--:--</span>
+        <div class="status-bar-right">
+          <span>5G</span>
+          <span>🔋</span>
+        </div>
+      </div>
+
+      <!-- Confetti Container -->
+      <div class="confetti-container" id="confettiContainer"></div>
+
+      <!-- LOCK SCREEN -->
+      <div class="screen-section lockscreen" id="lockScreen" onclick="unlockPhone()">
+        <div class="lockscreen-time" id="lockTime">--:--</div>
+        <div class="lockscreen-date" id="lockDate">--</div>
+
+        <div class="lockscreen-badge">📈</div>
+
+        <div class="lockscreen-notification">
+          <div class="notif-icon">📊</div>
+          <div class="notif-text">
+            <div class="notif-app">InvestLearn</div>
+            <div class="notif-msg">Dein Enkel hat eine besondere Nachricht für dich! 🎁</div>
+          </div>
+        </div>
+
+        <div class="lockscreen-hint">Tippen zum Entsperren ↑</div>
+      </div>
+
+      <!-- HOME SCREEN -->
+      <div class="screen-section homescreen hidden-right" id="homeScreen">
+        <div class="home-greeting">
+          <h2>Alles Gute, Opa! ✨</h2>
+          <p>Tippe auf InvestLearn</p>
+        </div>
+
+        <div class="app-grid">
+          <div class="app-icon-wrapper" onclick="openApp('investlearn')">
+            <div class="app-icon" style="background: linear-gradient(135deg, #34C759, #28a745);">
+              📈
+              <div class="badge">1</div>
+            </div>
+            <span class="app-label">InvestLearn</span>
+          </div>
+          <div class="app-icon-wrapper">
+            <div class="app-icon" style="background: linear-gradient(135deg, #007AFF, #0055d4);">💬</div>
+            <span class="app-label">Nachrichten</span>
+          </div>
+          <div class="app-icon-wrapper">
+            <div class="app-icon" style="background: linear-gradient(135deg, #FF9500, #c77200);">🌤</div>
+            <span class="app-label">Wetter</span>
+          </div>
+          <div class="app-icon-wrapper">
+            <div class="app-icon" style="background: linear-gradient(135deg, #FF2D55, #c4173b);">📷</div>
+            <span class="app-label">Fotos</span>
+          </div>
+          <div class="app-icon-wrapper">
+            <div class="app-icon" style="background: linear-gradient(135deg, #5856D6, #3c3aab);">📅</div>
+            <span class="app-label">Kalender</span>
+          </div>
+          <div class="app-icon-wrapper">
+            <div class="app-icon" style="background: linear-gradient(135deg, #FF3B30, #cc2c23);">🎵</div>
+            <span class="app-label">Musik</span>
+          </div>
+          <div class="app-icon-wrapper">
+            <div class="app-icon" style="background: linear-gradient(135deg, #AF52DE, #8a3db2);">🧮</div>
+            <span class="app-label">Rechner</span>
+          </div>
+          <div class="app-icon-wrapper">
+            <div class="app-icon" style="background: linear-gradient(135deg, #64D2FF, #4aa8cc);">🧭</div>
+            <span class="app-label">Safari</span>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+
+      <!-- INVESTLEARN APP SCREEN -->
+      <div class="screen-section investlearn-app hidden-right" id="investlearnApp">
+        <button class="back-btn" onclick="goHome()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Zurück
+        </button>
+
+        <div class="app-header">
+          <div class="app-logo-big">📈</div>
+          <div class="app-title">InvestLearn</div>
+          <div class="app-subtitle">Dein Finanz-Lernbegleiter</div>
+        </div>
+
+        <div class="app-content">
+
+          <!-- Birthday Card -->
+          <div class="birthday-card">
+            <div class="birthday-emoji">🎂</div>
+            <div class="birthday-number">85</div>
+            <div class="birthday-text">Herzlichen Glückwunsch!</div>
+            <div class="birthday-sub">Ein ganz besonderer Meilenstein 🌟</div>
+          </div>
+
+          <!-- Opa's Life Stats -->
+          <div class="stats-section">
+            <div class="section-title">📊 Opas Lebens-Portfolio</div>
+
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(52, 199, 89, 0.15);">🌍</div>
+              <div class="stat-info">
+                <div class="stat-label">Lebenserfahrung</div>
+                <div class="stat-value">85 Jahre</div>
+              </div>
+              <div class="stat-trend">+1 heute 🎉</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(255, 215, 0, 0.15);">💛</div>
+              <div class="stat-info">
+                <div class="stat-label">Weisheit-Index</div>
+                <div class="stat-value">Unbezahlbar</div>
+              </div>
+              <div class="stat-trend">↗ steigend</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(0, 122, 255, 0.15);">👨‍👦</div>
+              <div class="stat-info">
+                <div class="stat-label">Opa-Enkel Rendite</div>
+                <div class="stat-value">∞ %</div>
+              </div>
+              <div class="stat-trend">All-Time High</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(175, 82, 222, 0.15);">🚀</div>
+              <div class="stat-info">
+                <div class="stat-label">Gemeinsame Projekte</div>
+                <div class="stat-value">InvestLearn & mehr</div>
+              </div>
+              <div class="stat-trend">📈 wachsend</div>
+            </div>
+          </div>
+
+          <!-- Our Story Timeline -->
+          <div class="gallery-section">
+            <div class="section-title">📖 Unsere gemeinsame Reise</div>
+
+            <div class="year-badge">🌟 Meilensteine</div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <div class="timeline-title">Die Idee 💡</div>
+                <div class="timeline-desc">Zusammen haben wir InvestLearn ins Leben gerufen – eine App, die Finanzwissen für jeden zugänglich macht.</div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <div class="timeline-title">Teamwork 🤝</div>
+                <div class="timeline-desc">Opa, ohne deine Unterstützung und deinen Glauben an mich wäre das alles nicht möglich gewesen.</div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <div class="timeline-title">Die Zukunft 🌅</div>
+                <div class="timeline-desc">Das Beste kommt noch! Gemeinsam werden wir noch viele tolle Sachen erleben.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Börsi Birthday Greeting -->
+          <div class="boersi-section">
+            <div class="boersi-header">
+              <div class="boersi-avatar">🤖</div>
+              <div>
+                <div class="boersi-name">Börsi</div>
+                <div class="boersi-status">● Online</div>
+              </div>
+            </div>
+
+            <div class="boersi-typing" id="boersiTyping">
+              <span></span><span></span><span></span>
+            </div>
+
+            <div class="boersi-msg" id="boersiMsg" style="display: none;">
+              Hallo! 👋 Ich bin Börsi, der KI-Assistent von InvestLearn. Auch ich möchte dir zum 85. Geburtstag gratulieren! 🎂
+              <br><br>
+              Dein Enkel Pascal hat mich mit viel Liebe und Engagement programmiert. Er ist ein großartiger Entwickler – und das hat er bestimmt auch von dir gelernt! 
+              <br><br>
+              Ich wünsche dir Gesundheit, Freude und noch viele wunderbare Jahre! 🌟
+            </div>
+          </div>
+
+          <!-- Personal Message -->
+          <div class="message-section">
+            <div class="section-title">💌 Persönliche Nachricht</div>
+
+            <div class="message-bubble">
+              <div class="message-sender green">Pascal 💚</div>
+              <div class="message-text">
+                Lieber Opa,<br><br>
+                zum 85. Geburtstag wünsche ich dir von ganzem Herzen alles Gute! 🎉<br><br>
+                Du bist nicht nur mein Opa, sondern auch mein Geschäftspartner, mein Unterstützer und mein größter Fan. 
+                Ohne dich wäre InvestLearn nur eine Idee geblieben.<br><br>
+                Danke für alles – dein Vertrauen, deine Weisheit und deine bedingungslose Liebe. ❤️
+              </div>
+            </div>
+
+            <div class="message-bubble right">
+              <div class="message-sender blue">InvestLearn-Team 📊</div>
+              <div class="message-text">
+                Auf die nächsten gemeinsamen Abenteuer! 
+                Dein Portfolio an Lebenserfahrung ist das wertvollste Investment der Welt. 🌍📈
+              </div>
+            </div>
+          </div>
+
+          <!-- Final CTA -->
+          <div class="cta-section">
+            <div class="cta-heart">❤️</div>
+            <div class="cta-text">
+              „Die beste Investition, die man machen kann, ist in die Familie."
+            </div>
+            <div class="cta-signature">
+              In Liebe, dein Pascal 💚
+            </div>
+          </div>
+
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Update time
+  function updateTime() {
+    const now = new Date();
+    const h = now.getHours().toString().padStart(2, '0');
+    const m = now.getMinutes().toString().padStart(2, '0');
+    const timeStr = `${h}:${m}`;
+    
+    document.getElementById('lockTime').textContent = timeStr;
+    document.getElementById('statusTime').textContent = timeStr;
+
+    const days = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+    const months = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+    document.getElementById('lockDate').textContent = `${days[now.getDay()]}, ${now.getDate()}. ${months[now.getMonth()]}`;
+  }
+  updateTime();
+  setInterval(updateTime, 10000);
+
+  // Screen transitions
+  function unlockPhone() {
+    document.getElementById('lockScreen').classList.add('hidden-up');
+    document.getElementById('homeScreen').classList.remove('hidden-right');
+    
+    // Expand dynamic island briefly
+    const di = document.getElementById('dynamicIsland');
+    di.classList.add('expanded');
+    setTimeout(() => di.classList.remove('expanded'), 2500);
+  }
+
+  function openApp(app) {
+    if (app === 'investlearn') {
+      document.getElementById('homeScreen').classList.add('hidden-left');
+      document.getElementById('investlearnApp').classList.remove('hidden-right');
+      
+      // Trigger confetti
+      setTimeout(launchConfetti, 400);
+      
+      // Börsi typing animation
+      setTimeout(() => {
+        document.getElementById('boersiTyping').style.display = 'none';
+        document.getElementById('boersiMsg').style.display = 'block';
+      }, 2500);
+    }
+  }
+
+  function goHome() {
+    document.getElementById('investlearnApp').classList.add('hidden-right');
+    document.getElementById('homeScreen').classList.remove('hidden-left');
+    
+    // Reset Börsi
+    document.getElementById('boersiTyping').style.display = 'flex';
+    document.getElementById('boersiMsg').style.display = 'none';
+  }
+
+  // Confetti
+  function launchConfetti() {
+    const container = document.getElementById('confettiContainer');
+    const colors = ['#FFD700', '#34C759', '#007AFF', '#FF3B30', '#FF9500', '#AF52DE', '#FF2D55', '#ffec80'];
+    const shapes = ['circle', 'square', 'triangle'];
+    
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const shape = shapes[Math.floor(Math.random() * shapes.length)];
+      const size = 6 + Math.random() * 8;
+      const left = Math.random() * 100;
+      const delay = Math.random() * 1.5;
+      const duration = 2.5 + Math.random() * 2;
+      
+      piece.style.left = left + '%';
+      piece.style.width = size + 'px';
+      piece.style.height = size + 'px';
+      piece.style.background = color;
+      piece.style.animationDelay = delay + 's';
+      piece.style.animationDuration = duration + 's';
+      
+      if (shape === 'circle') {
+        piece.style.borderRadius = '50%';
+      } else if (shape === 'triangle') {
+        piece.style.width = '0';
+        piece.style.height = '0';
+        piece.style.background = 'transparent';
+        piece.style.borderLeft = size/2 + 'px solid transparent';
+        piece.style.borderRight = size/2 + 'px solid transparent';
+        piece.style.borderBottom = size + 'px solid ' + color;
+      }
+      
+      container.appendChild(piece);
+    }
+    
+    // Clean up confetti
+    setTimeout(() => {
+      container.innerHTML = '';
+    }, 5000);
+  }
+</script>
+
+</body>
+</html>
